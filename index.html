@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Save the Date 💍</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#f7efe3;--bg2:#fcf7ee;--cream:#4a1128;--rose:#b5567a;--gold:#b9a064;--wine:#4a1128;--card:#fffaf1}
+*{box-sizing:border-box;margin:0}
+html{font-size:115%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--cream);font-family:'Aref Ruqaa',serif;text-align:center;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden}
+body.locked{height:100vh;overflow:hidden}
+.k{font-family:'Aref Ruqaa',sans-serif}
+/* cover */
+:root{--env:url(envelope.jpg)}
+#cover{position:fixed;inset:0;z-index:50;cursor:pointer;color:#f8e9ec;background:#3d0f24;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+#cover .h{position:absolute;inset:0;background:var(--env) center/cover;transition:transform 1.1s cubic-bezier(.7,0,.3,1)}
+#cover .l{clip-path:inset(0 50% 0 0)}#cover .r{clip-path:inset(0 0 0 50%)}
+.std{position:absolute;top:36vh;left:0;right:0;z-index:2;transition:opacity .4s}
+.std b{display:block;font:italic 400 2.8rem 'Cormorant Garamond';direction:ltr}
+.std div{font:700 2.1rem 'Aref Ruqaa';margin-top:10px}
+#cover span{position:absolute;z-index:2;bottom:10vh;left:0;right:0;font-size:1.5rem;animation:p 2s infinite;transition:opacity .4s}
+@keyframes p{50%{opacity:.45}}
+#cover.open .l{transform:translateX(-100%)}#cover.open .r{transform:translateX(100%)}
+#cover.open .std,#cover.open span{opacity:0}
+#cover.open{pointer-events:none;visibility:hidden;transition:visibility 0s 1.2s}
+.two{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.envbtn{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;z-index:40;background:none;border:1px solid var(--cream);color:var(--cream);border-radius:30px;padding:8px 18px;font:500 1rem 'Aref Ruqaa';cursor:pointer;backdrop-filter:blur(6px)}
+.mono{position:absolute;top:18px;inset-inline-start:18px;width:64px;height:64px;border-radius:50%;background:var(--wine);color:#f4dde4;display:grid;place-items:center;font:600 1.2rem 'Cormorant Garamond'}
+/* hero */
+.hero{min-height:100vh;padding:90px 24px 40px;position:relative;background:linear-gradient(var(--bg2),var(--bg))}
+.fl{position:absolute;width:70px;height:70px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle,#b0587a,#8a3a5c);opacity:.9}
+.bism{color:var(--rose);font-size:1.4rem;margin-bottom:28px}
+.frame{max-width:340px;margin:0 auto;padding:44px 24px 40px;border:2px solid var(--gold);border-radius:60px 60px 60px 60px/80px 80px 80px 80px;outline:1px solid var(--gold);outline-offset:-10px}
+.arch{width:210px;height:245px;margin:0 auto 22px;border-radius:105px 105px 6px 6px;border:2px solid var(--gold);padding:5px}
+.arch img{width:100%;height:100%;object-fit:cover;border-radius:100px 100px 3px 3px;display:block}
+.names{font:700 2.4rem 'Aref Ruqaa';line-height:1.4}.names i{color:var(--rose);font:italic 2rem 'Cormorant Garamond';margin:0 8px}
+.date{font:400 1.7rem 'Cormorant Garamond';letter-spacing:.1em;margin-top:6px}
+section{padding:50px 22px}
+.ayah{font-family:'Amiri',serif;font-size:1.5rem;line-height:2.2;max-width:420px;margin:0 auto}
+.big{font:700 2.3rem 'Amiri';margin:10px 0;color:var(--wine)}
+.inv{font-size:1.25rem;line-height:2;margin-top:18px}
+.info svg{width:44px;height:44px;stroke:var(--rose);fill:none;stroke-width:1.4;margin-bottom:10px}
+.info h3{font:700 1.8rem 'Aref Ruqaa'}.info h2{font:600 2.2rem 'Cormorant Garamond';letter-spacing:.08em}
+.info p{font-size:1.2rem;opacity:.85;margin-top:4px}.info{margin-bottom:44px}
+.btn{display:inline-block;border:1px solid var(--cream);background:none;color:var(--cream);border-radius:40px;padding:12px 34px;font:500 1.1rem 'Aref Ruqaa';cursor:pointer;text-decoration:none;margin-top:16px}
+h2.t{font:700 1.7rem 'Aref Ruqaa';margin-bottom:22px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:0 auto}
+.cd div{border:1px solid var(--gold);border-radius:18px;background:var(--card);padding:16px 4px}
+.cd b{display:block;font:600 2rem 'Cormorant Garamond'}.cd small{font-size:1rem}
+form{max-width:420px;margin:0 auto;display:grid;gap:14px}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:16px;color:var(--cream);font:1.1rem 'Aref Ruqaa'}
+textarea{min-height:140px}
+::placeholder{color:#a8708a}
+#qr{background:#fff;padding:14px;border-radius:18px;display:inline-block}
+.thx{padding:60px 20px 80px}
+.en{font-family:'Cormorant Garamond',serif;direction:ltr}
+.thx .s{letter-spacing:.35em;color:var(--rose);font-size:.95rem}
+.thx h1{font:400 3.2rem 'Cormorant Garamond';margin:18px 0}
+.thx em{display:block;color:var(--rose);font-size:1.4rem;line-height:1.9}
+.thx .n{font:italic 2.6rem 'Cormorant Garamond';margin:34px 0}.thx .n i{color:var(--rose)}
+.cf{position:fixed;top:-20px;width:12px;height:18px;z-index:60;pointer-events:none;animation:f linear forwards}
+@keyframes f{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){#cover span{animation:none}.cf{display:none}}
+</style>
+</head>
+<body class="locked">
+<div id="cover" role="button" tabindex="0" aria-label="افتح الدعوة"><div class="h l"></div><div class="h r"></div><div class="std"><b>Save the Date 💍</b><div style="font:italic 600 2.3rem 'Cormorant Garamond';direction:ltr;letter-spacing:.04em">Mohamed &amp; Mai</div></div><span class="k">اضغط لفتح الدعوة</span></div>
+<button class="envbtn" id="again">✉ الغلاف</button>
+
+<div class="hero">
+<div class="fl" style="top:0;left:-10px"></div><div class="fl" style="top:0;right:-10px"></div>
+<div class="mono">M&amp;M</div>
+<p class="bism">بسم الله الرحمن الرحيم</p>
+<div class="frame">
+<div class="arch"><img src="couple.jpg" alt="محمد ومي"></div>
+<div class="names">محمد<i>&amp;</i>مي</div>
+<div class="date">22.12.2026</div>
+</div>
+</div>
+
+<section>
+<p class="ayah">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</p>
+<p class="big">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+<p class="inv k">بكل حب ومودّة، نتشرّف بدعوتكم لحفل زفاف<br><br>وذلك بمشيئة الله تعالى</p>
+</section>
+
+<section class="info">
+<div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><h2 style="font:700 1.9rem 'Aref Ruqaa'">٢٢ ديسمبر ٢٠٢٦</h2><p>الثلاثاء</p></div>
+<div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>الساعة ٦ مساءً</h3></div>
+<div><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><h3>فندق ماونتن روز</h3><p class="en" style="font-size:1.7rem;letter-spacing:.08em">One View</p><a class="btn" id="map" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
+</section>
+
+<section>
+<h2 class="t">باقي على الفرح</h2>
+<div class="cd"><div><b id="d">0</b><small>يوم</small></div><div><b id="h">0</b><small>ساعة</small></div><div><b id="m">0</b><small>دقيقة</small></div><div><b id="s">0</b><small>ثانية</small></div></div>
+</section>
+
+<section>
+<h2 class="t">اكتبوا لنا رسالة</h2>
+<form id="f" onsubmit="return false"><input id="nm" placeholder="اسمك" maxlength="40"><textarea id="tx" placeholder="اكتب رسالتك للعروسين" maxlength="400"></textarea><div><a class="btn wa" id="send">أرسل الرسالة</a></div><p id="hint" class="k" style="color:var(--rose)"></p></form>
+</section>
+
+<section>
+<div id="qr"></div>
+<p class="k" style="margin-top:14px;font-size:1.1rem">امسح الرمز للوصول إلى القاعة</p>
+</section>
+
+<section class="thx en">
+<div class="s">WITH ALL OUR LOVE</div><h1>Thank You</h1>
+<em>Our story begins with you by our side<br>We can’t wait to celebrate together</em>
+<div class="n">Mohamed <i>&amp;</i> Mai</div>
+<div class="s">FOREVER STARTS HERE</div>
+</section>
+
+<audio id="bg" loop preload="auto" src="song.mp3"></audio>
+<button class="envbtn" id="mus" style="top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))" aria-label="الموسيقى">🔊</button>
+<script>
+// رابط الخريطة (بيتحط في الزرار وفي الـ QR)
+var MAP_URL="https://maps.app.goo.gl/5ZekUeBHkc76AMQB8";
+// رقم استقبال التهاني
+var PHONE="+201099160300";
+// موعد الحفل للعدّاد
+var T=new Date('2026-12-22T18:00:00').getTime();
+
+document.getElementById('map').href=MAP_URL;
+try{new QRCode(document.getElementById('qr'),{text:MAP_URL,width:160,height:160,colorDark:"#4a1128",colorLight:"#ffffff"})}catch(e){}
+var cv=document.getElementById('cover');
+function confetti(){var c=['#a8456c','#d98ba5','#7a1e3f','#e8b4c4'];for(var i=0;i<40;i++){var e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'vw';e.style.background=c[i%4];e.style.animationDuration=(2.5+Math.random()*2.5)+'s';e.style.animationDelay=Math.random()+'s';document.body.appendChild(e);setTimeout(function(x){x.remove()},6500,e)}}
+var bg=document.getElementById('bg'),mus=document.getElementById('mus');
+function openIt(){cv.classList.add('open');try{bg.play().catch(function(){})}catch(e){}document.body.classList.remove('locked');window.scrollTo(0,0);confetti()}
+mus.onclick=function(){if(bg.paused){bg.play();mus.textContent='🔊'}else{bg.pause();mus.textContent='🔇'}};
+cv.onclick=openIt;cv.onkeydown=function(e){if(e.key==='Enter'||e.key===' ')openIt()};
+document.getElementById('again').onclick=function(){cv.classList.remove('open');document.body.classList.add('locked')};
+function tick(){var r=Math.max(0,T-Date.now());var v=[Math.floor(r/864e5),Math.floor(r%864e5/36e5),Math.floor(r%36e5/6e4),Math.floor(r%6e4/1e3)];['d','h','m','s'].forEach(function(k,i){document.getElementById(k).textContent=String(v[i]).padStart(2,'0')})}
+tick();setInterval(tick,1000);
+var wa=document.querySelectorAll('.wa'),nm=document.getElementById('nm'),tx=document.getElementById('tx'),hint=document.getElementById('hint');
+function upd(){wa.forEach(function(a){a.href='sms:'+PHONE+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent('تهنئة من '+nm.value.trim()+':\n'+tx.value.trim())})}
+nm.oninput=tx.oninput=upd;upd();
+wa.forEach(function(a){a.onclick=function(e){if(!nm.value.trim()||!tx.value.trim()){e.preventDefault();hint.textContent='اكتب اسمك والرسالة الأول';return}hint.textContent=''}});
+</script>
+</body>
+</html>
